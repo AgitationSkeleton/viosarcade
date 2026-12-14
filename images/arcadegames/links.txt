@@ -1,5 +1,6 @@
 THE ARCADE
 
+sharequake - ShareQuake - https://quake.viosarcade.xyz/
 cac - CrystAlien Conflict Online - https://caconline.viosarcade.xyz/
 wb2 - World Builder Online - https://wbonline.viosarcade.xyz/
 leno - Fly Leno - https://flyleno.viosarcade.xyz/
