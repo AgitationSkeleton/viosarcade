@@ -48,6 +48,16 @@
 				aspect-ratio: 4 / 3;
 				object-fit: contain;
 			}
+			#arcadeBonus > summary {
+				cursor: pointer;
+				padding: 8px 12px;
+				background: #3d3d3d;
+				border: 1px solid #707070;
+				border-radius: 8px;
+				font-size: clamp(14px, 2vw, 22px);
+			}
+			#arcadeBonus > summary:hover, #arcadeBonus > summary:focus-visible { background: #505050; }
+			#arcadeBonus[open] > summary { margin-bottom: 16px; }
 			.arcadeGame:hover, .arcadeGame:focus-visible {
 				background: #505050;
 				outline: 2px solid #47b2ff;
@@ -81,6 +91,8 @@
 						<a href="/" class="siteLink">›Home</a>
 						<a href="servers" class="siteLink">›Servers</a>
 						<a href="arcade" class="siteLink">›Arcade</a>
+						<a href="https://heatmaps.viosarcade.xyz/" class="externalLink" target="_blank">›Heatmap</a>
+						<a href="https://sb.viosarcade.xyz/" class="externalLink" target="_blank">›SourceBans</a>
 						<!--<a href="affiliates" class="siteLink">›Affiliates</a>-->
 						<a href="rules" class="siteLink">›Rules</a>
 						<a href="about" class="siteLink">›About</a>
@@ -106,6 +118,10 @@
 										<img src="images/arcadegames/freedoom.png" alt="ShareDoom" loading="lazy">
 										<span>ShareDoom</span>
 									</a>
+									<a class="arcadeGame externalLink" href="https://zandronum.viosarcade.xyz/" target="_blank" rel="noopener noreferrer">
+										<img src="images/arcadegames/zandronum.png" alt="Zandronum HTML5" loading="lazy">
+										<span>Zandronum HTML5</span>
+									</a>
 									<a class="arcadeGame externalLink" href="https://quake.viosarcade.xyz/" target="_blank" rel="noopener noreferrer">
 										<img src="images/arcadegames/sharequake.png" alt="ShareQuake" loading="lazy">
 										<span>ShareQuake</span>
@@ -118,8 +134,6 @@
 										<img src="images/arcadegames/wb2.png" alt="World Builder Online" loading="lazy">
 										<span>World Builder Online</span>
 									</a>
-								</div>
-								<div class="arcadeRow">
 									<a class="arcadeGame externalLink" href="https://octabrix.viosarcade.xyz/" target="_blank" rel="noopener noreferrer">
 										<img src="images/arcadegames/octabrix.png" alt="Octabrix" loading="lazy">
 										<span>Octabrix</span>
@@ -128,33 +142,44 @@
 										<img src="images/arcadegames/leno.png" alt="Fly Leno" loading="lazy">
 										<span>Fly Leno</span>
 									</a>
-									<a class="arcadeGame externalLink" href="https://sonsegajp.github.io/SpinDescend/" target="_blank" rel="noopener noreferrer">
-										<img src="images/arcadegames/spin.png" alt="Spin &amp; Descend" loading="lazy">
-										<span>Spin &amp; Descend</span>
+									<a class="arcadeGame externalLink" href="https://8model.viosarcade.xyz/" target="_blank" rel="noopener noreferrer">
+										<img src="images/arcadegames/8model.png" alt="8model" loading="lazy">
+										<span>8model</span>
+									</a>
+									<a class="arcadeGame externalLink" href="https://voxtalk.viosarcade.xyz/" target="_blank" rel="noopener noreferrer">
+										<img src="images/arcadegames/voxtalk.png" alt="VOXTalk" loading="lazy">
+										<span>VOXTalk</span>
 									</a>
 									<a class="arcadeGame externalLink" href="https://sonsegajp.github.io/NubbysBrickFactory/" target="_blank" rel="noopener noreferrer">
 										<img src="images/arcadegames/pleasenubby.png" alt="Nubby's Brick Factory" loading="lazy">
 										<span>Nubby's Brick Factory</span>
 									</a>
 								</div>
-								<div class="arcadeRow">
-									<a class="arcadeGame externalLink" href="https://sonsegajp.github.io/rogueball/" target="_blank" rel="noopener noreferrer">
-										<img src="images/arcadegames/rogueball.png" alt="RogueBall" loading="lazy">
-										<span>RogueBall</span>
-									</a>
-									<a class="arcadeGame externalLink" href="https://odysseyapp.fun/shiggy/games/castle-plarpenstein-3d/" target="_blank" rel="noopener noreferrer">
-										<img src="images/arcadegames/plarp.png" alt="Castle Plarpenstein 3D" loading="lazy">
-										<span>Castle Plarpenstein 3D</span>
-									</a>
-									<a class="arcadeGame externalLink" href="https://odysseyapp.fun/shiggy/games/extremely-bald-64/" target="_blank" rel="noopener noreferrer">
-										<img src="images/arcadegames/bald.png" alt="Extremely Bald 64" loading="lazy">
-										<span>Extremely Bald 64</span>
-									</a>									
-									<a class="arcadeGame externalLink" href="https://sonsegajp.github.io/meat-channing-tatum/" target="_blank" rel="noopener noreferrer">
-										<img src="images/arcadegames/meat.png" alt="Meat Channing Tatum" loading="lazy">
-										<span>Meat Channing Tatum</span>
-									</a>
-								</div>
+								<details id="arcadeBonus">
+									<summary>Bonus Games</summary>
+									<div class="arcadeRow">
+										<a class="arcadeGame externalLink" href="https://odysseyapp.fun/shiggy/games/castle-plarpenstein-3d/" target="_blank" rel="noopener noreferrer">
+											<img src="images/arcadegames/plarp.png" alt="Castle Plarpenstein 3D" loading="lazy">
+											<span>Castle Plarpenstein 3D</span>
+										</a>
+										<a class="arcadeGame externalLink" href="https://sonsegajp.github.io/rogueball/" target="_blank" rel="noopener noreferrer">
+											<img src="images/arcadegames/rogueball.png" alt="RogueBall" loading="lazy">
+											<span>RogueBall</span>
+										</a>
+										<a class="arcadeGame externalLink" href="https://sonsegajp.github.io/SpinDescend/" target="_blank" rel="noopener noreferrer">
+											<img src="images/arcadegames/spin.png" alt="Spin &amp; Descend" loading="lazy">
+											<span>Spin &amp; Descend</span>
+										</a>
+										<a class="arcadeGame externalLink" href="https://odysseyapp.fun/shiggy/games/extremely-bald-64/" target="_blank" rel="noopener noreferrer">
+											<img src="images/arcadegames/bald.png" alt="Extremely Bald 64" loading="lazy">
+											<span>Extremely Bald 64</span>
+										</a>
+										<a class="arcadeGame externalLink" href="https://sonsegajp.github.io/meat-channing-tatum/" target="_blank" rel="noopener noreferrer">
+											<img src="images/arcadegames/meat.png" alt="Meat Channing Tatum" loading="lazy">
+											<span>Meat Channing Tatum</span>
+										</a>
+									</div>
+								</details>
 							</div>
 						</div>
 					</div>

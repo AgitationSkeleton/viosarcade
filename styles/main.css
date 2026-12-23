@@ -181,15 +181,17 @@ br {
 	margin:auto -20px;
 	margin-top:20px;
 	display:flex;
+	flex-direction:column;
 	justify-content:center;
 	align-items:center;
-	flex-wrap:wrap;
 }
 
 @media (max-width: 850px) {
 	#navBanners {
 		width:100% !important;
 		margin:unset !important;
+		flex-direction:row;
+		flex-wrap:wrap;
 	}
 }
 
