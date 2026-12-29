@@ -685,3 +685,152 @@ a.serverButton[href]:active, a.serverButton[onclick]:active {
 .gametracker {
 	display:inline-flex;
 }
+
+/* mumble sidebar widget, styled after the mumble.com client skin (images/mumble/) */
+#mumbleWidget {
+	margin:20px -10px 5px -10px;
+	font-family:Tahoma, Arial, sans-serif;
+	font-size:12px;
+	font-weight:normal;
+	text-shadow:none;
+	color:#082232;
+	background:url("../images/mumble/background-3.jpg") no-repeat center top #005089;
+	background-size:400px auto;
+	border:1px solid #020f17;
+	box-shadow:2px 2px 6px rgba(0,0,0,0.5);
+	overflow:hidden;
+}
+
+#mumbleWidget .mumbleBar {
+	height:22px;
+	display:flex;
+	align-items:center;
+	justify-content:flex-end;
+	padding:0 4px;
+	background:#020f17;
+	border-bottom:1px solid #062f48;
+}
+
+#mumbleWidget .mumbleBar img {
+	height:16px;
+}
+
+#mumbleWidget .mumbleTree {
+	margin:4px;
+	padding:2px 0 4px 0;
+	max-height:180px;
+	overflow-y:auto;
+	background:url("../images/mumble/white-10.png");
+	border-top:1px solid #8dbbdf;
+	border-left:1px solid #8dbbdf;
+	border-right:1px solid #8dbbdf;
+	border-image:linear-gradient(to bottom, #8dbbdf, transparent) 1;
+	border-bottom:0px;
+}
+
+#mumbleWidget .mumbleRow {
+	display:flex;
+	align-items:center;
+	gap:4px;
+	height:20px;
+	padding:0 4px 0 16px;
+	white-space:nowrap;
+	overflow:hidden;
+	text-overflow:ellipsis;
+}
+
+#mumbleWidget .mumbleRow:hover {
+	background:url("../images/mumble/white-20.png");
+}
+
+#mumbleWidget .mumbleRoot {
+	display:block;
+	height:auto;
+	padding-top:2px;
+	padding-bottom:2px;
+	white-space:nowrap; /* one line; main.js shrinks the font to fit */
+	line-height:16px;
+	padding-left:4px;
+	padding-right:0px;
+	font-weight:bold;
+}
+
+#mumbleWidget .mumbleUser {
+	font-weight:bold;
+}
+
+#mumbleWidget .mumbleEmpty {
+	color:#19394d;
+	font-style:italic;
+}
+
+#mumbleWidget .mumbleTeam {
+	width:16px;
+	height:16px;
+	margin-left:auto;
+}
+
+#mumbleWidget .mumbleIconUser {
+	flex-shrink:0;
+	width:12px;
+	height:12px;
+	background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='3.5' r='2.5' fill='%2342A04A'/%3E%3Cpath d='M1.5 11.5a4.5 4 0 0 1 9 0z' fill='%2342A04A'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+#mumbleWidget .mumbleFoot {
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	padding:3px 5px;
+}
+
+#mumbleWidget .mumbleButtons {
+	display:flex;
+	gap:3px;
+}
+
+#mumbleWidget .mumbleCount {
+	color:#FFFFFF;
+	font-size:11px;
+}
+
+#mumbleWidget.offline .mumbleCount {
+	color:#FF9A9A;
+}
+
+#navInner #mumbleWidget a.mumbleJoin {
+	margin:0;
+	padding:2px 7px;
+	font-size:12px;
+	white-space:nowrap;
+	font-weight:normal;
+	color:#082232;
+	text-decoration:none;
+	background:linear-gradient(to bottom, #2470aa 0%, #8dbbdf 100%);
+	border:1px solid #2470aa;
+	border-radius:3px;
+}
+
+#navInner #mumbleWidget a.mumbleJoin:hover {
+	filter:brightness(1.15);
+}
+
+#mumbleWidget .mumbleAddr {
+	padding:0 5px 4px 5px;
+	font-size:10px;
+	color:#8dbbdf;
+	text-align:center;
+	cursor:pointer;
+}
+
+#mumbleWidget .mumbleAddr:hover {
+	color:#FFFFFF;
+	text-decoration:underline;
+}
+
+@media (max-width: 850px) {
+	/* the sidebar collapses into the Sitemap menu on phones; leave the widget out there */
+	#mumbleWidget {
+		display:none !important;
+	}
+}

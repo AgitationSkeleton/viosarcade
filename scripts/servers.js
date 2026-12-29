@@ -304,15 +304,16 @@ const serverList = [
 		ip: "play.viosarcade.xyz:4534",
 		game: "armagetron",
 		overrideMap: "The_Grid",
-	}	
-	//// mumble
-	//{
-	//	id: "mumble",
-	//	name: "Vio's Arcade | Murmur Bunker",
-	//	ip: "play.viosarcade.xyz:64738",
-	//	game: "mumbleping",
-	//	overrideMap: "mumble",
-	//}	
+	},
+	// mumble
+	{
+		id: "mumble",
+		name: "Vio's Arcade | Murmur Bunker",
+		ip: "play.viosarcade.xyz:64738",
+		game: "mumble",
+		slotsGame: "mumbleping",
+		overrideMap: "mumble",
+	}
 ];
 
 // list of Steam games, for direct connection
@@ -407,8 +408,22 @@ function fetchServerData(server, serverElement) {
 	const url = `${API_BASE_URL}server-info?ip=${server.ip}&g=${server.game}`;
 	fetch(url)
 		.then((response) => response.json())
+		.then((data) => fetchSlots(data, server))
 		.then((data) => updateServerElement(data, server, serverElement))
 		.catch((error) => console.error("Error fetching server data:", error));
+}
+
+// some games report 0 max players; slotsGame names a second query that knows the real slot count
+// (mumble: "mumble" has the users but maxClients 0, "mumbleping" has the slots but 0 users)
+function fetchSlots(data, server) {
+	if (!server.slotsGame || data.error || data.maxClients) return data;
+	return fetch(`${API_BASE_URL}server-info?ip=${server.ip}&g=${server.slotsGame}`)
+		.then((response) => response.json())
+		.then((slots) => {
+			if (!slots.error && slots.maxClients) data.maxClients = slots.maxClients;
+			return data;
+		})
+		.catch(() => data);
 }
 
 // display server data once fetched

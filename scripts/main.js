@@ -78,3 +78,95 @@ function yoda() {
 function yodaHide() {
 	document.getElementById("yodaText").classList.remove("show");
 }
+
+// mumble sidebar widget (styled after the mumble.com client skin)
+const mumbleServer = {
+	name: "Vio's Arcade | Murmur Bunker",
+	ip: "play.viosarcade.xyz:64738",
+	// sub-channels under the root channel; icon shows to the right of the name
+	channels: [
+		{ name: "Red", icon: "images/mumble/team_red.png" },
+		{ name: "Blue", icon: "images/mumble/team_blue.png" },
+		{ name: "Green", icon: "images/mumble/team_green.png" },
+		{ name: "Yellow", icon: "images/mumble/team_yellow.png" },
+	],
+};
+const MUMBLE_API = "https://api.raccoonlagoon.com/v1/server-info";
+
+function mumbleEscape(text) {
+	const div = document.createElement("div");
+	div.textContent = text;
+	return div.innerHTML;
+}
+
+function createMumbleWidget() {
+	const navInner = document.getElementById("navInner");
+	if (!navInner || gameMode == 1) return;
+
+	const channels = mumbleServer.channels.map((c) => `
+			<div class="mumbleRow mumbleChannel">${mumbleEscape(c.name)}${c.icon ? `<img class="mumbleTeam" src="${c.icon}" alt="" draggable="false">` : ""}</div>`).join("");
+
+	const widget = document.createElement("div");
+	widget.id = "mumbleWidget";
+	widget.innerHTML = `
+		<div class="mumbleBar"><img src="images/mumble/logo.png" alt="mumble.com" draggable="false"></div>
+		<div class="mumbleTree">
+			<div class="mumbleRow mumbleRoot" title="${mumbleEscape(mumbleServer.name)}">${mumbleEscape(mumbleServer.name)}</div>
+			<div class="mumbleUsers"><div class="mumbleRow mumbleEmpty">loading...</div></div>
+			${channels}
+		</div>
+		<div class="mumbleFoot">
+			<span class="mumbleCount">---</span>
+			<span class="mumbleButtons">
+				<!-- browser client, not set up yet: uncomment once mumble.viosarcade.xyz is live -->
+				<!--<a class="mumbleJoin" href="https://mumble.viosarcade.xyz/" target="_blank" title="Join from your browser, no install">Join (Web)</a>-->
+				<a class="mumbleJoin" href="mumble://${mumbleServer.ip}/?version=1.2.0" title="Opens your Mumble client">Join</a>
+			</span>
+		</div>
+		<div class="mumbleAddr" title="Click to copy">${mumbleEscape(mumbleServer.ip)}</div>
+	`;
+	// above the 88x31 buttons (or at the end of the sidebar if a page has none)
+	navInner.insertBefore(widget, document.getElementById("navBanners"));
+
+	// keep the server name on one line: shrink its font until it fits (down to 8px, then it ellipsizes)
+	const root = widget.querySelector(".mumbleRoot");
+	for (let size = 12; size > 8 && root.scrollWidth > root.clientWidth; size -= 0.5) {
+		root.style.fontSize = `${size - 0.5}px`;
+	}
+
+	widget.querySelector(".mumbleAddr").addEventListener("click", (e) => {
+		navigator.clipboard.writeText(mumbleServer.ip);
+		e.target.textContent = "copied!";
+		setTimeout(() => { e.target.textContent = mumbleServer.ip; }, 1200);
+	});
+
+	updateMumbleWidget(widget);
+	// refresh every 2 minutes while the tab is visible (the status API is rate-limited per visitor)
+	setInterval(() => { if (!document.hidden) updateMumbleWidget(widget); }, 120000);
+}
+
+function updateMumbleWidget(widget) {
+	const get = (g) => fetch(`${MUMBLE_API}?ip=${mumbleServer.ip}&g=${g}`).then((r) => r.json()).catch(() => ({ error: true }));
+	// "mumbleping" gives slots, "mumble" gives the user list (no channel info)
+	Promise.all([get("mumbleping"), get("mumble")]).then(([ping, info]) => {
+		const online = !ping.error || !info.error;
+		widget.classList.toggle("offline", !online);
+
+		const users = (!info.error && info.humanData) ? info.humanData.map((p) => p.name).filter(Boolean) : [];
+		// "mumbleping" always reports 0 users, so the count comes from "mumble"
+		const count = !info.error ? (info.numHumans || users.length) : 0;
+		const max = !ping.error && ping.maxClients ? `/${ping.maxClients}` : "";
+		widget.querySelector(".mumbleCount").textContent = online ? `${count}${max} online` : "offline";
+
+		const list = widget.querySelector(".mumbleUsers");
+		if (!online) {
+			list.innerHTML = `<div class="mumbleRow mumbleEmpty">server offline</div>`;
+		} else if (users.length) {
+			list.innerHTML = users.map((u) => `<div class="mumbleRow mumbleUser"><span class="mumbleIconUser"></span>${mumbleEscape(u)}</div>`).join("");
+		} else {
+			list.innerHTML = count > 0 ? `<div class="mumbleRow mumbleEmpty">${count} connected</div>` : "";
+		}
+	});
+}
+
+document.addEventListener("DOMContentLoaded", createMumbleWidget);
