@@ -92,6 +92,8 @@ const mumbleServer = {
 	],
 };
 const MUMBLE_API = "https://api.raccoonlagoon.com/v1/server-info";
+// per-channel user list from our own server (cached there for 10 s); MUMBLE_API is the fallback
+const MUMBLE_STATUS = "https://mumble.viosarcade.xyz/status.json";
 
 function mumbleEscape(text) {
 	const div = document.createElement("div");
@@ -104,7 +106,8 @@ function createMumbleWidget() {
 	if (!navInner || gameMode == 1) return;
 
 	const channels = mumbleServer.channels.map((c) => `
-			<div class="mumbleRow mumbleChannel">${mumbleEscape(c.name)}${c.icon ? `<img class="mumbleTeam" src="${c.icon}" alt="" draggable="false">` : ""}</div>`).join("");
+			<div class="mumbleRow mumbleChannel">${mumbleEscape(c.name)}${c.icon ? `<img class="mumbleTeam" src="${c.icon}" alt="" draggable="false">` : ""}</div>
+			<div class="mumbleUsers mumbleChanUsers" data-channel="${mumbleEscape(c.name.toLowerCase())}"></div>`).join("");
 
 	const widget = document.createElement("div");
 	widget.id = "mumbleWidget";
@@ -141,11 +144,40 @@ function createMumbleWidget() {
 	});
 
 	updateMumbleWidget(widget);
-	// refresh every 2 minutes while the tab is visible (the status API is rate-limited per visitor)
-	setInterval(() => { if (!document.hidden) updateMumbleWidget(widget); }, 120000);
+	// refresh every 45 s while the tab is visible (our status endpoint is cached server-side;
+	// the rate-limited fallback API is only hit if it fails)
+	setInterval(() => { if (!document.hidden) updateMumbleWidget(widget); }, 45000);
+}
+
+function mumbleUserRows(users) {
+	return users.map((u) => {
+		const state = u.deafened ? "deafened" : u.muted ? "muted" : "";
+		return `<div class="mumbleRow mumbleUser${state ? " mumbleMuted" : ""}"${state ? ` title="${state}"` : ""}><span class="mumbleIconUser"></span>${mumbleEscape(u.name)}</div>`;
+	}).join("");
 }
 
 function updateMumbleWidget(widget) {
+	fetch(MUMBLE_STATUS, { cache: "no-store" })
+		.then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+		.then((status) => {
+			if (!status.online || !Array.isArray(status.channels)) throw new Error("status offline");
+			widget.classList.remove("offline");
+			const count = Number(status.users) || 0;
+			widget.querySelector(".mumbleCount").textContent = `${count}${status.maxUsers ? `/${status.maxUsers}` : ""} online`;
+			const root = status.channels.find((c) => c.parent < 0) || { users: [] };
+			const byName = new Map(status.channels.filter((c) => c.parent >= 0).map((c) => [String(c.name).toLowerCase(), c]));
+			widget.querySelector(".mumbleTree > .mumbleUsers").innerHTML = mumbleUserRows(root.users || []);
+			for (const el of widget.querySelectorAll(".mumbleChanUsers")) {
+				const ch = byName.get(el.dataset.channel);
+				el.innerHTML = ch ? mumbleUserRows(ch.users || []) : "";
+			}
+		})
+		.catch(() => updateMumbleWidgetFallback(widget));
+}
+
+// old source: total user list without channel info
+function updateMumbleWidgetFallback(widget) {
+	for (const el of widget.querySelectorAll(".mumbleChanUsers")) el.innerHTML = "";
 	const get = (g) => fetch(`${MUMBLE_API}?ip=${mumbleServer.ip}&g=${g}`).then((r) => r.json()).catch(() => ({ error: true }));
 	// "mumbleping" gives slots, "mumble" gives the user list (no channel info)
 	Promise.all([get("mumbleping"), get("mumble")]).then(([ping, info]) => {

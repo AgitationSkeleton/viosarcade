@@ -759,6 +759,14 @@ a.serverButton[href]:active, a.serverButton[onclick]:active {
 	font-weight:bold;
 }
 
+#mumbleWidget .mumbleChanUsers .mumbleRow {
+	padding-left:28px; /* users inside a sub-channel sit one level deeper */
+}
+
+#mumbleWidget .mumbleMuted {
+	opacity:.65;
+}
+
 #mumbleWidget .mumbleEmpty {
 	color:#19394d;
 	font-style:italic;
