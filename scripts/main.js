@@ -119,7 +119,7 @@ function createMumbleWidget() {
 			<span class="mumbleCount">---</span>
 			<span class="mumbleButtons">
 				<!-- browser client, not set up yet: uncomment once mumble.viosarcade.xyz is live -->
-				<!--<a class="mumbleJoin" href="https://mumble.viosarcade.xyz/" target="_blank" title="Join from your browser, no install">Join (Web)</a>-->
+				<a class="mumbleJoin" href="https://mumble.viosarcade.xyz/" target="_blank" title="Join from your browser, no install">Join (Web)</a>
 				<a class="mumbleJoin" href="mumble://${mumbleServer.ip}/?version=1.2.0" title="Opens your Mumble client">Join</a>
 			</span>
 		</div>
