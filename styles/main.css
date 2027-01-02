@@ -842,3 +842,14 @@ a.serverButton[href]:active, a.serverButton[onclick]:active {
 		display:none !important;
 	}
 }
+
+/* Mumble as a plain sidebar link, only where the widget is hidden */
+#navInner a.mumbleNavLink {
+	display:none;
+}
+
+@media (max-width: 850px) {
+	#navInner a.mumbleNavLink {
+		display:inline;
+	}
+}

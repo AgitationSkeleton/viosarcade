@@ -131,6 +131,15 @@ function createMumbleWidget() {
 	// above the 88x31 buttons (or at the end of the sidebar if a page has none)
 	navInner.insertBefore(widget, document.getElementById("navBanners"));
 
+	// on mobile the widget is hidden, so list Mumble as a plain link like Heatmap/SourceBans/HLStatsX
+	const navLink = document.createElement("a");
+	navLink.href = "https://mumble.viosarcade.xyz/";
+	navLink.className = "externalLink mumbleNavLink";
+	navLink.target = "_blank";
+	navLink.textContent = "›Mumble";
+	const hlstats = [...navInner.querySelectorAll(":scope > a")].find((a) => a.href.includes("hlstatsx."));
+	navInner.insertBefore(navLink, hlstats ? hlstats.nextSibling : widget);
+
 	// keep the server name on one line: shrink its font until it fits (down to 8px, then it ellipsizes)
 	const root = widget.querySelector(".mumbleRoot");
 	for (let size = 12; size > 8 && root.scrollWidth > root.clientWidth; size -= 0.5) {
